@@ -6,20 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Progresso: Bacharelado em IA </title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Favicon Padrão (.ico) -->
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-
-    <!-- Favicon Moderno (.png) -->
+      <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="icon" href="favicon.png" type="image/png">
 
-    <!-- Ícone para dispositivos Apple (iOS) -->
+    
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 
 <body class="bg-slate-50 min-h-screen text-slate-800 font-sans flex flex-col">
 
-    <!-- Header / Dashboard -->
+   
     <header class="bg-indigo-900 text-white pt-10 pb-16 px-6 relative shadow-lg">
         <div class="max-w-5xl mx-auto">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8">
@@ -70,7 +67,7 @@
         </div>
     </header>
 
-    <!-- Main Content (Divided by Years) -->
+   
     <main class="max-w-5xl mx-auto px-6 -mt-6 relative z-10 flex-1 w-full pb-12">
         <div id="years-container" class="space-y-10">
             <!-- Renderizado via JS -->
@@ -90,7 +87,7 @@
     </footer>
 
     <script>
-        // Dados do Curso
+        
         const courseData = [
             {
                 id: 1, title: "1º Semestre", totalHours: 390,
@@ -210,7 +207,7 @@
             years.forEach((year, index) => {
                 const yearSection = document.createElement('section');
 
-                // Cabeçalho do Ano
+              
                 let html = `
                     <div class="mb-4 flex items-baseline gap-3 pt-4">
                         <h2 class="text-2xl font-bold text-slate-800 border-l-4 border-indigo-500 pl-3">${year.title}</h2>
@@ -219,7 +216,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 `;
 
-                // Renderizar os Semestres dentro do Ano
+                
                 year.semesters.forEach(sem => {
                     let chCompleted = 0;
                     sem.disciplines.forEach(d => {
@@ -272,7 +269,7 @@
                     `;
                 });
 
-                html += `</div>`; // Fechamento do grid
+                html += `</div>`; 
                 yearSection.innerHTML = html;
                 container.appendChild(yearSection);
             });
@@ -296,7 +293,7 @@
 
             const percent = ((totalCompleted / TOTAL_COURSE_HOURS) * 100).toFixed(1);
 
-            // Animação dos números do painel
+           
             document.getElementById('global-hours').innerText = totalCompleted;
             document.getElementById('global-percentage').innerText = `${percent}%`;
             document.getElementById('global-progress-bar').style.width = `${percent}%`;
@@ -310,7 +307,7 @@
             }
         }
 
-        // Inicializar aplicação
+        
         document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
