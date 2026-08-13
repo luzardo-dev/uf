@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progresso: Bacharelado em IA </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Favicon Padrão (.ico) -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <!-- Favicon Moderno (.png) -->
+    <link rel="icon" href="favicon.png" type="image/png">
+
+    <!-- Ícone para dispositivos Apple (iOS) -->
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-slate-50 min-h-screen text-slate-800 font-sans flex flex-col">
+
+    <!-- Header / Dashboard -->
+    <header class="bg-indigo-900 text-white pt-10 pb-16 px-6 relative shadow-lg">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8">
+                <div>
+                    <span
+                        class="bg-indigo-700 text-indigo-100 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">Turma
+                        B</span>
+                    <h1 class="text-3xl md:text-4xl font-bold mt-4 mb-3 text-indigo-50">Bacharelado em Inteligência
+                        Artificial</h1>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 text-indigo-200 text-sm">
+                        <p class="flex items-center gap-2 bg-indigo-800/50 px-3 py-1.5 rounded-lg w-fit">
+                            <i class="far fa-calendar-check text-emerald-400"></i>
+                            <span>Início: <strong class="text-white">17/08/2026</strong></span>
+                        </p>
+                        <p class="flex items-center gap-2 bg-indigo-800/50 px-3 py-1.5 rounded-lg w-fit">
+                            <i class="fas fa-graduation-cap text-amber-400"></i>
+                            <span>Previsão de Conclusão: <strong class="text-white">Julho de 2030</strong></span>
+                        </p>
+                    </div>
+                </div>
+                <div class="text-right w-full md:w-auto">
+                    <button onclick="resetProgress()"
+                        class="w-full md:w-auto text-sm bg-indigo-800/80 hover:bg-indigo-700 transition px-5 py-2.5 rounded-lg text-indigo-100 hover:text-white border border-indigo-600 shadow-sm flex items-center justify-center gap-2">
+                        <i class="fas fa-undo-alt"></i> Zerar Progresso
+                    </button>
+                </div>
+            </div>
+
+            <!-- Global Progress Bar -->
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 shadow-xl">
+                <div class="flex justify-between items-end mb-3">
+                    <div>
+                        <p class="text-indigo-200 text-sm font-medium mb-1 tracking-wide">Progresso Geral do Curso</p>
+                        <h2 class="text-4xl font-black text-white drop-shadow-md" id="global-percentage">0%</h2>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-indigo-200 text-sm font-medium mb-1 tracking-wide">Carga Horária Concluída</p>
+                        <p class="font-bold text-xl text-white"><span id="global-hours">0</span> <span
+                                class="text-indigo-300 text-sm">/ 2940h</span></p>
+                    </div>
+                </div>
+                <div class="w-full bg-indigo-950/50 rounded-full h-4 mt-4 overflow-hidden shadow-inner p-0.5">
+                    <div id="global-progress-bar"
+                        class="bg-gradient-to-r from-emerald-400 to-emerald-300 h-full rounded-full transition-all duration-1000 ease-out shadow-sm"
+                        style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content (Divided by Years) -->
+    <main class="max-w-5xl mx-auto px-6 -mt-6 relative z-10 flex-1 w-full pb-12">
+        <div id="years-container" class="space-y-10">
+            <!-- Renderizado via JS -->
+        </div>
+    </main>
+
+    <!-- Footer Personalizado -->
+    <footer class="bg-slate-200/50 border-t border-slate-300 mt-auto">
+        <div
+            class="max-w-5xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-center text-sm text-slate-500 gap-1">
+            <span>Desenvolvido por</span>
+            <a href="https://luzardo.dev.br" target="_blank" rel="noopener noreferrer"
+                class="font-bold text-indigo-600 hover:text-indigo-800 transition-colors flex items-center gap-1">
+                luzardo.dev.br <i class="fas fa-external-link-alt text-[10px]"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Dados do Curso
+        const courseData = [
+            {
+                id: 1, title: "1º Semestre", totalHours: 390,
+                disciplines: [
+                    { id: "1_1", name: "Seminário de Introdução ao Curso", ch: 15 },
+                    { id: "1_2", name: "Introdução à Programação", ch: 60 },
+                    { id: "1_3", name: "Matemática Básica e Discreta", ch: 90 },
+                    { id: "1_4", name: "Computação e Sociedade", ch: 45 },
+                    { id: "1_5", name: "Fundamentos de Inteligência Artificial", ch: 60 },
+                    { id: "1_6", name: "Estatística Computacional", ch: 60 },
+                    { id: "1_7", name: "Modelos de Negócio Inovadores", ch: 60 }
+                ]
+            },
+            {
+                id: 2, title: "2º Semestre", totalHours: 360,
+                disciplines: [
+                    { id: "2_1", name: "Programação Orientada a Objetos", ch: 60 },
+                    { id: "2_2", name: "Mineração e Coleta de Dados", ch: 60 },
+                    { id: "2_3", name: "Banco de Dados", ch: 60 },
+                    { id: "2_4", name: "Estruturas de Dados", ch: 60 },
+                    { id: "2_5", name: "Cálculo Computacional", ch: 60 },
+                    { id: "2_6", name: "Arquitetura e Organização de Computadores", ch: 60 }
+                ]
+            },
+            {
+                id: 3, title: "3º Semestre", totalHours: 360,
+                disciplines: [
+                    { id: "3_1", name: "Sistemas de Representação e Raciocínio com Conhecimento", ch: 60 },
+                    { id: "3_2", name: "Sistemas Operacionais", ch: 60 },
+                    { id: "3_3", name: "Álgebra Linear", ch: 60 },
+                    { id: "3_4", name: "Métodos e Técnicas de Pesquisa", ch: 60 },
+                    { id: "3_5", name: "Análise Exploratória de Dados e Visualização", ch: 60 },
+                    { id: "3_6", name: "Projeto Integrador I — ACEx", ch: 60 }
+                ]
+            },
+            {
+                id: 4, title: "4º Semestre", totalHours: 345,
+                disciplines: [
+                    { id: "4_1", name: "Aprendizado de Máquina Supervisionado", ch: 60 },
+                    { id: "4_2", name: "Processamento Digital de Sinais", ch: 60 },
+                    { id: "4_3", name: "Redes de Computadores", ch: 60 },
+                    { id: "4_4", name: "Sistemas Multiagentes", ch: 60 },
+                    { id: "4_5", name: "Engenharia de Software", ch: 60 },
+                    { id: "4_6", name: "Interação Humano-IA", ch: 45 }
+                ]
+            },
+            {
+                id: 5, title: "5º Semestre", totalHours: 360,
+                disciplines: [
+                    { id: "5_1", name: "Aprendizado de Máquina Não Supervisionado", ch: 60 },
+                    { id: "5_2", name: "Visão Computacional", ch: 60 },
+                    { id: "5_3", name: "Heurísticas e Modelagem Multiobjetivo", ch: 60 },
+                    { id: "5_4", name: "Análise de Séries Temporais", ch: 60 },
+                    { id: "5_5", name: "Computação em Nuvem", ch: 60 },
+                    { id: "5_6", name: "Projeto Integrador II — ACEx", ch: 60 }
+                ]
+            },
+            {
+                id: 6, title: "6º Semestre", totalHours: 360,
+                disciplines: [
+                    { id: "6_1", name: "Aprendizado por Reforço", ch: 60 },
+                    { id: "6_2", name: "Aprendizado Profundo", ch: 60 },
+                    { id: "6_3", name: "Direito e Ética em Inteligência Artificial", ch: 60 },
+                    { id: "6_4", name: "Realidade Virtual e Aumentada", ch: 60 },
+                    { id: "6_5", name: "Sistemas Embarcados e IoT", ch: 60 },
+                    { id: "6_6", name: "Avaliação de Desempenho", ch: 60 }
+                ]
+            },
+            {
+                id: 7, title: "7º Semestre", totalHours: 405,
+                disciplines: [
+                    { id: "7_1", name: "Processamento de Linguagem Natural", ch: 60 },
+                    { id: "7_2", name: "Computação Paralela e Distribuída", ch: 60 },
+                    { id: "7_3", name: "Inteligência Artificial Explicável", ch: 60 },
+                    { id: "7_4", name: "Sistemas de Recomendação", ch: 45 },
+                    { id: "7_5", name: "Optativa I", ch: 60 },
+                    { id: "7_6", name: "Projeto Integrador III — ACEx", ch: 60 },
+                    { id: "7_7", name: "Trabalho de Conclusão de Curso I", ch: 60 }
+                ]
+            },
+            {
+                id: 8, title: "8º Semestre", totalHours: 360,
+                disciplines: [
+                    { id: "8_1", name: "Processamento de Áudio e Voz", ch: 60 },
+                    { id: "8_2", name: "DevOps para Inteligência Artificial", ch: 60 },
+                    { id: "8_3", name: "Segurança Computacional e IA", ch: 60 },
+                    { id: "8_4", name: "Processamento de Dados Massivos", ch: 60 },
+                    { id: "8_5", name: "Optativa II", ch: 60 },
+                    { id: "8_6", name: "Trabalho de Conclusão de Curso II", ch: 60 }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'progress_ia_ufdpar';
+        const TOTAL_COURSE_HOURS = 2940;
+
+        // Estado inicial
+        let userProgress = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+
+        function init() {
+            renderYears();
+            updateDashboard();
+        }
+
+        function renderYears() {
+            const container = document.getElementById('years-container');
+            container.innerHTML = '';
+
+            // Agrupando por anos (2 semestres por ano)
+            const years = [
+                { title: "1º Ano", period: "2026 - 2027", semesters: [courseData[0], courseData[1]] },
+                { title: "2º Ano", period: "2027 - 2028", semesters: [courseData[2], courseData[3]] },
+                { title: "3º Ano", period: "2028 - 2029", semesters: [courseData[4], courseData[5]] },
+                { title: "4º Ano", period: "2029 - 2030", semesters: [courseData[6], courseData[7]] }
+            ];
+
+            years.forEach((year, index) => {
+                const yearSection = document.createElement('section');
+
+                // Cabeçalho do Ano
+                let html = `
+                    <div class="mb-4 flex items-baseline gap-3 pt-4">
+                        <h2 class="text-2xl font-bold text-slate-800 border-l-4 border-indigo-500 pl-3">${year.title}</h2>
+                        <span class="text-sm font-medium text-slate-500 bg-slate-200 px-2 py-0.5 rounded">${year.period}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                `;
+
+                // Renderizar os Semestres dentro do Ano
+                year.semesters.forEach(sem => {
+                    let chCompleted = 0;
+                    sem.disciplines.forEach(d => {
+                        if (userProgress[d.id]) chCompleted += d.ch;
+                    });
+                    const semPercent = Math.round((chCompleted / sem.totalHours) * 100);
+
+                    html += `
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                            <div class="bg-slate-50/80 p-4 border-b border-slate-200 flex justify-between items-center">
+                                <h3 class="font-bold text-lg text-indigo-900">${sem.title}</h3>
+                                <div class="text-right">
+                                    <span class="block text-xs text-slate-500 font-semibold mb-1">${semPercent}% Concluído</span>
+                                    <span class="text-sm font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">${chCompleted} / ${sem.totalHours}h</span>
+                                </div>
+                            </div>
+                            
+                            <div class="w-full bg-slate-100 h-1.5">
+                                <div class="bg-indigo-500 h-1.5 transition-all duration-700 ease-out" style="width: ${semPercent}%"></div>
+                            </div>
+
+                            <div class="p-5 flex-1">
+                                <ul class="space-y-3">
+                    `;
+
+                    sem.disciplines.forEach(d => {
+                        const isChecked = userProgress[d.id] ? 'checked' : '';
+                        const textClass = isChecked ? 'text-slate-400 line-through' : 'text-slate-700';
+                        const checkBg = isChecked ? 'bg-indigo-50' : 'hover:bg-slate-50';
+
+                        html += `
+                            <li class="flex items-start group rounded-lg -mx-2 px-2 py-1 transition-colors ${checkBg}">
+                                <div class="flex items-center h-5 mt-0.5">
+                                    <input type="checkbox" id="${d.id}" data-ch="${d.ch}" 
+                                        class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 cursor-pointer transition-colors"
+                                        ${isChecked} onchange="toggleDiscipline('${d.id}')">
+                                </div>
+                                <label for="${d.id}" class="ml-3 text-sm font-medium cursor-pointer transition-colors w-full select-none ${textClass}">
+                                    ${d.name} 
+                                    <span class="block text-xs text-slate-400 mt-0.5">${d.ch}h</span>
+                                </label>
+                            </li>
+                        `;
+                    });
+
+                    html += `
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`; // Fechamento do grid
+                yearSection.innerHTML = html;
+                container.appendChild(yearSection);
+            });
+        }
+
+        function toggleDiscipline(id) {
+            userProgress[id] = !userProgress[id];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
+            renderYears();
+            updateDashboard();
+        }
+
+        function updateDashboard() {
+            let totalCompleted = 0;
+
+            courseData.forEach(sem => {
+                sem.disciplines.forEach(d => {
+                    if (userProgress[d.id]) totalCompleted += d.ch;
+                });
+            });
+
+            const percent = ((totalCompleted / TOTAL_COURSE_HOURS) * 100).toFixed(1);
+
+            // Animação dos números do painel
+            document.getElementById('global-hours').innerText = totalCompleted;
+            document.getElementById('global-percentage').innerText = `${percent}%`;
+            document.getElementById('global-progress-bar').style.width = `${percent}%`;
+        }
+
+        function resetProgress() {
+            if (confirm("Tem certeza que deseja zerar todo o seu progresso?")) {
+                userProgress = {};
+                localStorage.removeItem(STORAGE_KEY);
+                init();
+            }
+        }
+
+        // Inicializar aplicação
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>
